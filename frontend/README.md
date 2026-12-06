@@ -48,6 +48,18 @@ npm run build && npm start
 
 The database schema lives in `supabase/migrations/20261206000000_init_board.sql`.
 
+5. (Optional) Seed the starter data for existing accounts:
+
+   ```bash
+   npm run db:seed
+   ```
+
+   This runs `supabase/seed_demo.sql`, which backfills profiles and gives every account without a board
+   the starter board. It is safe to re-run. You can also paste the file into the Supabase SQL editor.
+
+   The app also seeds a board automatically the first time an account signs in, so this step is only
+   needed if you want the rows in the database before opening the app.
+
 ## How it works
 
 - `lib/supabase/client.ts` - shared browser Supabase client (session persisted in `localStorage`).

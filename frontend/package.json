@@ -8,7 +8,11 @@
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "test": "node --test \"tests/unit/*.test.ts\"",
-    "e2e": "playwright test"
+    "e2e": "playwright test",
+    "db:login": "supabase login",
+    "db:link": "supabase link --project-ref uckhopmosqxbrvjahkuz",
+    "db:push": "supabase db push",
+    "db:seed": "supabase db query --remote=uckhopmosqxbrvjahkuz --file supabase/seed_demo.sql --yes"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.0",
