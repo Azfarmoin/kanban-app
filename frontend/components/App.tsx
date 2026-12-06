@@ -16,6 +16,12 @@ import { CardForm, Details, History, MemberForm, type FormValues, type SprintRow
 
 type Form = { id?: string; col?: string; tag?: string }
 
+// Direct link to this project's SQL editor, derived from the public Supabase URL.
+const SQL_EDITOR_URL = (() => {
+  const ref = process.env.NEXT_PUBLIC_SUPABASE_URL?.replace(/^https?:\/\//, '').split('.')[0]
+  return ref ? `https://supabase.com/dashboard/project/${ref}/sql/new` : 'https://supabase.com/dashboard'
+})()
+
 export default function App({ userId, email, onSignOut }: { userId: string; email: string; onSignOut: () => void }) {
   const [st, dispatch] = useReducer(reducer, undefined, (): State => ({ cols: stamp(seedColumns()), people: PEOPLE, past: [] }))
   const sprints = useMemo(() => makeSprints(), [])
@@ -224,7 +230,8 @@ export default function App({ userId, email, onSignOut }: { userId: string; emai
     <>
       {sync === 'error' && (
         <div className="sync-banner" role="alert">
-          <span>Could not sync your board with Supabase. Check that the database migration has been applied, then retry.</span>
+          <span>Your board is saved on this device only. Apply the Supabase migration to sync it across devices.</span>
+          <a className="btn" href={SQL_EDITOR_URL} target="_blank" rel="noreferrer">Open SQL editor</a>
           <button className="btn" onClick={() => window.location.reload()}>Retry</button>
         </div>
       )}
