@@ -1,0 +1,13 @@
+node_modules
+.next
+next-env.d.ts
+test-results
+playwright-report
+*.tsbuildinfo
+
+# Local environment (Supabase keys)
+.env*.local
+
+# Supabase CLI local state
+supabase/.temp
+supabase/.branches

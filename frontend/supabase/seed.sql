@@ -1,0 +1,2 @@
+-- Seed data is not required: each user's board is created from the app's
+-- built-in starter board the first time they sign in.
